@@ -79,6 +79,13 @@ class HttpEndpointTest(unittest.TestCase):
         with urllib.request.urlopen(f"{self.url}/health", timeout=5) as response:
             self.assertEqual(json.loads(response.read())["mode"], "stub")
 
+    def test_ai_17_stub_can_simulate_an_outage_and_a_slow_answer(self):
+        self.assertEqual(self.post({"applianceModel": "M", "symptom": "Please SIMULATE OUTAGE now"})[0], 503)
+        with mock.patch.object(service, "TIMEOUT_DELAY_SECONDS", 0.2):
+            status, body = self.post({"applianceModel": "M", "symptom": "simulate timeout, weak airflow"})
+        self.assertEqual(status, 200)
+        self.assertIn("air filter", body["probableCause"])
+
     def test_ai_09_live_provider_failure_answers_502(self):
         with mock.patch.dict(os.environ, {"AI_MODE": "live", "ANTHROPIC_API_KEY": ""}):
             status, _ = self.post({"applianceModel": "M", "symptom": "No heat"})

@@ -9,6 +9,7 @@ AI_MODE=live asks the Anthropic API.
 import json
 import os
 import sys
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -16,6 +17,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from live import LiveProviderError, live_diagnosis  # noqa: E402
 from stub_table import stub_diagnosis  # noqa: E402
+
+# Demo and test aids of stub mode only: these phrases simulate a slow or broken AI provider,
+# so that exception E.2 of AHMA-05 can be shown and tested without a live service.
+SIMULATE_TIMEOUT = "simulate timeout"
+SIMULATE_OUTAGE = "simulate outage"
+TIMEOUT_DELAY_SECONDS = 11
 
 MAX_BODY = 16 * 1024
 MAX_SYMPTOM = 1000
@@ -54,7 +61,11 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
-        self.wfile.write(data)
+        try:
+            self.wfile.write(data)
+        except (BrokenPipeError, ConnectionResetError):
+            # The caller stopped waiting (for example after its 10-second timeout).
+            pass
 
     def do_GET(self) -> None:  # noqa: N802
         if self.path == "/health":
@@ -83,6 +94,11 @@ class Handler(BaseHTTPRequestHandler):
         if not isinstance(model, str) or not isinstance(symptom, str) or not symptom.strip():
             self._send(400, {"error": "invalid request"})
             return
+        if ai_mode() == "stub" and SIMULATE_OUTAGE in symptom.lower():
+            self._send(503, {"error": "provider unavailable"})
+            return
+        if ai_mode() == "stub" and SIMULATE_TIMEOUT in symptom.lower():
+            time.sleep(TIMEOUT_DELAY_SECONDS)
         try:
             result = diagnose(model[:MAX_MODEL], symptom[:MAX_SYMPTOM])
         except LiveProviderError as error:
