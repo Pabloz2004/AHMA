@@ -40,7 +40,9 @@ export function run(command, args, options = {}) {
 
 /** Starts a long-running process whose output lines get a prefix. */
 export function start(name, command, args, options = {}) {
-  const child = spawn(command, args, { cwd: root, shell: isWindows, stdio: ['ignore', 'pipe', 'pipe'], ...options });
+  // On macOS and Linux each process gets its own process group, so stop() also stops its children
+  // (npm starts the real server as a grandchild).
+  const child = spawn(command, args, { cwd: root, shell: isWindows, stdio: ['ignore', 'pipe', 'pipe'], detached: !isWindows, ...options });
   const prefix = (chunk) =>
     chunk
       .toString()
@@ -56,8 +58,15 @@ export function start(name, command, args, options = {}) {
 /** Stops a process started with start() (and its children on Windows). */
 export function stop(child) {
   if (!child || child.exitCode !== null) return;
-  if (isWindows) spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F']);
-  else child.kill('SIGTERM');
+  if (isWindows) {
+    spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F']);
+    return;
+  }
+  try {
+    process.kill(-child.pid, 'SIGTERM');
+  } catch {
+    child.kill('SIGTERM');
+  }
 }
 
 export function requireVenv() {
