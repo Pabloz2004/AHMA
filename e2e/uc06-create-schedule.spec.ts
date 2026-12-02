@@ -89,4 +89,24 @@ test.describe('AHMA-06 Create Maintenance Schedule', () => {
     await page.goto('/schedule');
     await expect(page.getByRole('row')).toHaveCount(3); // header + the two sample tasks
   });
+
+  test('TC-06-R3 correcting the fields clears their errors, and the banner when no error remains', async ({ page }) => {
+    await openCreateSchedule(page);
+    await page.getByLabel('Appliance', { exact: true }).selectOption({ label: 'Washing machine (LG)' });
+    await page.getByRole('button', { name: M.next }).click();
+    await page.getByRole('button', { name: M.save }).click();
+    await expect(page.getByRole('alert')).toHaveText(M.fixErrors);
+    await page.getByLabel(M.description).fill('Clean the drum and the door seal');
+    await expect(page.locator('#description-error')).toHaveCount(0);
+    await expect(page.getByLabel(M.description)).not.toHaveAttribute('aria-invalid', 'true');
+    await expect(page.locator('#frequencyDays-error')).toBeVisible();
+    await expect(page.getByRole('alert')).toBeVisible();
+    await page.getByLabel(M.frequencyDays).fill('30');
+    await page.getByLabel(M.firstDueDate).fill(isoDate(14));
+    await page.getByLabel(M.priority).selectOption('Medium');
+    await expect(page.locator('.field-error')).toHaveCount(0);
+    await expect(page.locator('[aria-invalid="true"]')).toHaveCount(0);
+    await expect(page.getByRole('alert')).toHaveCount(0);
+  });
 });
+

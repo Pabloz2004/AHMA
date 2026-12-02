@@ -143,7 +143,9 @@ export class AuthForm extends Form<Props, State> {
   };
 
   private update = (changes: Partial<State>): void => {
-    this.setState(changes as State);
+    // The terms checkbox reports its error under the key 'terms'.
+    const keys = Object.keys(changes).map((key) => (key === 'termsAccepted' ? 'terms' : key));
+    this.changeField(changes, ...keys);
     if (this.props.mode === 'register') this.restartInactivityTimer();
   };
 

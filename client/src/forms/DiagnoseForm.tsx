@@ -110,14 +110,14 @@ export class DiagnoseForm extends Form<object, State> {
       <form onSubmit={onSubmit} noValidate>
         {s.error && <Alert kind="error">{s.error}</Alert>}
         <SelectField id="applianceId" label={MSG.diagnose.appliance} value={s.applianceId} error={s.fieldErrors.applianceId}
-          onChange={(e) => this.setState({ applianceId: e.target.value })}>
+          onChange={(e) => this.changeField({ applianceId: e.target.value })}>
           <option value="">{MSG.diagnose.chooseAppliance}</option>
           {s.appliances!.map((a) => (
             <option key={a.applianceId} value={a.applianceId}>{applianceLabel(a)}</option>
           ))}
         </SelectField>
         <TextArea id="symptom" label={MSG.diagnose.symptom} hint={MSG.diagnose.symptomHint} rows={5} value={s.symptom}
-          error={s.fieldErrors.symptom} onChange={(e) => this.setState({ symptom: e.target.value })} />
+          error={s.fieldErrors.symptom} onChange={(e) => this.changeField({ symptom: e.target.value })} />
         <div className="actions">
           <button type="submit" className="btn btn-primary" disabled={s.busy}>{s.busy ? MSG.diagnose.working : MSG.diagnose.submit}</button>
           <button type="button" className="btn btn-secondary" onClick={() => this.cancel()}>{MSG.diagnose.cancel}</button>

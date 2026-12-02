@@ -127,7 +127,7 @@ export class ScheduleForm extends Form<object, State> {
       <form onSubmit={onNext} noValidate aria-labelledby="choose-appliance-title">
         <h2 id="choose-appliance-title">{MSG.schedule.chooseApplianceTitle}</h2>
         <SelectField id="applianceId" label={MSG.schedule.appliance} value={s.applianceId} error={s.fieldErrors.applianceId}
-          onChange={(e) => this.setState({ applianceId: e.target.value })}>
+          onChange={(e) => this.changeField({ applianceId: e.target.value })}>
           <option value="">{MSG.schedule.chooseAppliance}</option>
           {s.appliances!.map((a) => (
             <option key={a.applianceId} value={a.applianceId}>{applianceLabel(a)}</option>
@@ -164,15 +164,15 @@ export class ScheduleForm extends Form<object, State> {
           </button>
         </p>
         <TextField id="description" label={MSG.schedule.description} value={s.description} error={fe.description}
-          onChange={(e) => this.setState({ description: e.target.value })} />
+          onChange={(e) => this.changeField({ description: e.target.value })} />
         <div className="grid-2">
           <TextField id="frequencyDays" label={MSG.schedule.frequencyDays} inputMode="numeric" value={s.frequencyDays}
-            error={fe.frequencyDays} onChange={(e) => this.setState({ frequencyDays: e.target.value })} />
+            error={fe.frequencyDays} onChange={(e) => this.changeField({ frequencyDays: e.target.value })} />
           <TextField id="firstDueDate" label={MSG.schedule.firstDueDate} type="date" min={todayIso()} value={s.firstDueDate}
-            error={fe.firstDueDate} onChange={(e) => this.setState({ firstDueDate: e.target.value })} />
+            error={fe.firstDueDate} onChange={(e) => this.changeField({ firstDueDate: e.target.value })} />
         </div>
         <SelectField id="priority" label={MSG.schedule.priority} value={s.priority} error={fe.priority}
-          onChange={(e) => this.setState({ priority: e.target.value })}>
+          onChange={(e) => this.changeField({ priority: e.target.value })}>
           <option value="">{MSG.schedule.choosePriority}</option>
           <option value="High">High</option>
           <option value="Medium">Medium</option>

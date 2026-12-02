@@ -31,6 +31,25 @@ export abstract class Form<P = object, S extends FormState = FormState> extends 
     });
   }
 
+  /**
+   * Stores changed field values and clears the errors of those fields (or of `errorKeys`).
+   * When no field error remains, the error banner is cleared too.
+   */
+  protected changeField(changes: Partial<S>, ...errorKeys: string[]): void {
+    this.setState(changes as Pick<S, keyof S>);
+    this.clearFieldErrors(...(errorKeys.length > 0 ? errorKeys : Object.keys(changes)));
+  }
+
+  protected clearFieldErrors(...fields: string[]): void {
+    this.setState((previous) => {
+      if (!fields.some((field) => field in previous.fieldErrors)) return null;
+      const fieldErrors = { ...previous.fieldErrors };
+      for (const field of fields) delete fieldErrors[field];
+      const remaining = Object.values(fieldErrors).some(Boolean);
+      return { fieldErrors, error: remaining ? previous.error : '' } as Pick<S, keyof FormState>;
+    });
+  }
+
   /** Clears the error state before a new attempt. */
   protected clearErrors(): void {
     this.setState({ error: '', fieldErrors: {}, serverDown: false } as Pick<S, keyof FormState>);

@@ -93,4 +93,23 @@ test.describe('AHMA-07 Record Completed Service', () => {
     await page.goto('/schedule');
     await expect(page.getByRole('row', { name: /Replace HVAC filter/ })).toContainText('01/15/2027');
   });
+
+  test('TC-07-R3 correcting a field clears its error; switching back to Self clears the provider error', async ({ page }) => {
+    await openRecordService(page);
+    await page.getByRole('button', { name: /Select: Replace HVAC filter/ }).click();
+    await page.getByLabel(M.provider).check();
+    await page.getByLabel(/^Cost in US dollars/).fill('-5');
+    await page.getByRole('button', { name: M.save }).click();
+    await expect(page.locator('#providerName-error')).toBeVisible();
+    await expect(page.locator('#cost-error')).toBeVisible();
+    await page.getByLabel(/^Cost in US dollars/).fill('25');
+    await expect(page.locator('#cost-error')).toHaveCount(0);
+    await expect(page.getByRole('alert')).toBeVisible();
+    await page.getByLabel(M.self).check();
+    await expect(page.locator('.field-error')).toHaveCount(0);
+    await expect(page.getByRole('alert')).toHaveCount(0);
+    await page.getByRole('button', { name: M.save }).click();
+    await expect(page.getByRole('status')).toContainText(M.saved);
+  });
 });
+

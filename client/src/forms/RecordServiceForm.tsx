@@ -103,7 +103,7 @@ export class RecordServiceForm extends Form<object, State> {
   };
 
   private chooseAttachment = async (file: File | undefined): Promise<void> => {
-    this.setState({ attachment: file ? await downscaleImageFile(file) : null });
+    this.changeField({ attachment: file ? await downscaleImageFile(file) : null }, 'attachment');
   };
 
   private onSubmit = (event: FormEvent): void => {
@@ -185,7 +185,7 @@ export class RecordServiceForm extends Form<object, State> {
       <form onSubmit={onNext} noValidate>
         <h2>{MSG.service.chooseApplianceTitle}</h2>
         <SelectField id="applianceId" label={MSG.service.appliance} value={s.applianceId} error={s.fieldErrors.applianceId}
-          onChange={(e) => this.setState({ applianceId: e.target.value })}>
+          onChange={(e) => this.changeField({ applianceId: e.target.value })}>
           <option value="">{MSG.service.chooseAppliance}</option>
           {s.appliances.map((a) => (
             <option key={a.applianceId} value={a.applianceId}>{applianceLabel(a)}</option>
@@ -219,26 +219,28 @@ export class RecordServiceForm extends Form<object, State> {
           )}
         </p>
         <TextField id="completionDate" label={MSG.service.completionDate} type="date" max={todayIso()} value={s.completionDate}
-          error={fe.completionDate} onChange={(e) => this.setState({ completionDate: e.target.value })} />
+          error={fe.completionDate} onChange={(e) => this.changeField({ completionDate: e.target.value })} />
         <fieldset className={`field radio-group${fe.performedBy ? ' field-invalid' : ''}`}>
           <legend>{MSG.service.performedBy}</legend>
+          <div className="radio-options">
           {(['Self', 'Service Provider'] as const).map((value) => (
             <label key={value} className="radio">
               <input type="radio" name="performedBy" value={value} checked={s.performedBy === value}
-                onChange={() => this.setState({ performedBy: value })} />
+                onChange={() => this.changeField({ performedBy: value }, 'performedBy', 'providerName')} />
               {value === 'Self' ? MSG.service.self : MSG.service.provider}
             </label>
           ))}
+          </div>
           {fe.performedBy && <p className="field-error">{fe.performedBy}</p>}
         </fieldset>
         {s.performedBy === 'Service Provider' && (
           <TextField id="providerName" label={MSG.service.providerName} value={s.providerName} error={fe.providerName}
-            onChange={(e) => this.setState({ providerName: e.target.value })} />
+            onChange={(e) => this.changeField({ providerName: e.target.value })} />
         )}
         <TextField id="cost" label={MSG.service.cost} optional inputMode="decimal" placeholder="0.00" value={s.cost} error={fe.cost}
-          onChange={(e) => this.setState({ cost: e.target.value })} />
+          onChange={(e) => this.changeField({ cost: e.target.value })} />
         <TextArea id="notes" label={MSG.service.notes} optional rows={4} value={s.notes} error={fe.notes}
-          onChange={(e) => this.setState({ notes: e.target.value })} />
+          onChange={(e) => this.changeField({ notes: e.target.value })} />
         <div className={`field${fe.attachment ? ' field-invalid' : ''}`}>
           <label htmlFor="attachment">
             {MSG.service.attachment}

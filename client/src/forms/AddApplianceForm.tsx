@@ -133,7 +133,8 @@ export class AddApplianceForm extends Form<object, State> {
   private chooseFile = async (file: File | undefined): Promise<void> => {
     if (!file) return;
     this.setPhoto(await downscaleImageFile(file));
-    this.setState({ step: 'details', fieldErrors: { ...this.state.fieldErrors, image: '' } });
+    this.setState({ step: 'details' });
+    this.clearFieldErrors('image');
   };
 
   private skipPhoto = (): void => {
@@ -271,19 +272,19 @@ export class AddApplianceForm extends Form<object, State> {
           )}
         </div>
         <TextField id="name" label={MSG.appliance.name} value={s.name} error={fe.name} maxLength={200}
-          onChange={(e) => this.setState({ name: e.target.value })} />
+          onChange={(e) => this.changeField({ name: e.target.value })} />
         <div className="grid-2">
           <TextField id="type" label={MSG.appliance.type} optional value={s.type} error={fe.type}
-            onChange={(e) => this.setState({ type: e.target.value })} />
+            onChange={(e) => this.changeField({ type: e.target.value })} />
           <TextField id="brand" label={MSG.appliance.brand} optional value={s.brand} error={fe.brand}
-            onChange={(e) => this.setState({ brand: e.target.value })} />
+            onChange={(e) => this.changeField({ brand: e.target.value })} />
           <TextField id="model" label={MSG.appliance.model} optional value={s.model} error={fe.model}
-            onChange={(e) => this.setState({ model: e.target.value })} />
+            onChange={(e) => this.changeField({ model: e.target.value })} />
           <TextField id="dateAcquired" label={MSG.appliance.dateAcquired} optional type="date" max={todayIso()}
-            value={s.dateAcquired} error={fe.dateAcquired} onChange={(e) => this.setState({ dateAcquired: e.target.value })} />
+            value={s.dateAcquired} error={fe.dateAcquired} onChange={(e) => this.changeField({ dateAcquired: e.target.value })} />
         </div>
         <TextField id="warrantyMonths" label={MSG.appliance.warrantyMonths} inputMode="numeric" value={s.warrantyMonths}
-          error={fe.warrantyMonths} hint={MSG.appliance.warrantyHint} onChange={(e) => this.setState({ warrantyMonths: e.target.value })} />
+          error={fe.warrantyMonths} hint={MSG.appliance.warrantyHint} onChange={(e) => this.changeField({ warrantyMonths: e.target.value })} />
         <div className="actions">
           <button type="submit" className="btn btn-primary" disabled={s.busy}>{MSG.appliance.save}</button>
           <button type="button" className="btn btn-secondary" onClick={this.cancel}>{MSG.appliance.cancel}</button>
