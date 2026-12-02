@@ -1,0 +1,2 @@
+# Only needed for live mode (AI_MODE=live). Stub mode uses the Python standard library only.
+anthropic==2.16.0
