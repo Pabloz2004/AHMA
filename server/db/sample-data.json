@@ -1,0 +1,87 @@
+{
+  "_comment": "Fictional sample data for demos and tests. Replace this file with the test data tables of the Final Document if needed. Passwords are demo only; npm run db:reset stores them as salted hashes.",
+  "homeowners": [
+    {
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "fullName": "Alex Sample",
+      "email": "alex.sample@example.com",
+      "password": "Maple-Kitchen-2026!",
+      "twoFactorEnabled": false
+    },
+    {
+      "userId": "22222222-2222-4222-8222-222222222222",
+      "fullName": "Sam Example",
+      "email": "sam.example@example.com",
+      "password": "Harbor-Lantern-7319",
+      "twoFactorEnabled": true
+    }
+  ],
+  "appliances": [
+    {
+      "applianceId": "a1111111-0000-4000-8000-000000000001",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "name": "Central HVAC unit",
+      "type": "HVAC",
+      "brand": "Carrier",
+      "model": "24ACC636A003",
+      "dateAcquired": "2021-06-15",
+      "warrantyMonths": 120
+    },
+    {
+      "applianceId": "a1111111-0000-4000-8000-000000000002",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "name": "Kitchen refrigerator",
+      "type": "Refrigerator",
+      "brand": "Samsung",
+      "model": "RF28R7351SR",
+      "dateAcquired": "2023-02-10",
+      "warrantyMonths": 12
+    },
+    {
+      "applianceId": "a1111111-0000-4000-8000-000000000003",
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "name": "Washing machine",
+      "type": "Washing machine",
+      "brand": "LG",
+      "model": "",
+      "dateAcquired": null,
+      "warrantyMonths": 0
+    },
+    {
+      "applianceId": "a2222222-0000-4000-8000-000000000001",
+      "userId": "22222222-2222-4222-8222-222222222222",
+      "name": "Garage water heater",
+      "type": "Water heater",
+      "brand": "Rheem",
+      "model": "XE50T10H45U0",
+      "dateAcquired": "2020-09-01",
+      "warrantyMonths": 72
+    }
+  ],
+  "tasks": [
+    {
+      "taskId": "b1111111-0000-4000-8000-000000000001",
+      "applianceId": "a1111111-0000-4000-8000-000000000001",
+      "description": "Replace HVAC filter",
+      "frequencyDays": 90,
+      "nextDueDate": "2027-01-15",
+      "priority": "High"
+    },
+    {
+      "taskId": "b1111111-0000-4000-8000-000000000002",
+      "applianceId": "a1111111-0000-4000-8000-000000000002",
+      "description": "Clean condenser coils",
+      "frequencyDays": 180,
+      "nextDueDate": "2027-03-01",
+      "priority": "Medium"
+    },
+    {
+      "taskId": "b2222222-0000-4000-8000-000000000001",
+      "applianceId": "a2222222-0000-4000-8000-000000000001",
+      "description": "Flush water heater tank",
+      "frequencyDays": 365,
+      "nextDueDate": "2027-05-20",
+      "priority": "Low"
+    }
+  ]
+}

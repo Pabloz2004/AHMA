@@ -12,7 +12,7 @@
   },
   "scripts": {
     "setup": "node scripts/setup.mjs",
-    "db:reset": "node scripts/db-reset.mjs",
+    "db:reset": "npm run db:reset --silent --workspace server --",
     "dev": "node scripts/dev.mjs",
     "build": "npm run build --workspace client",
     "start": "node scripts/start.mjs",
