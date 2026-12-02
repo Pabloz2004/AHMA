@@ -80,6 +80,8 @@ test.describe('AHMA-05 Diagnose Appliance Malfunction', () => {
     await page.getByLabel('Confirm password').fill('Quiet-River-Stone-81');
     await page.getByLabel('I accept the terms of use').check();
     await page.getByRole('button', { name: 'Submit' }).click();
+    // Wait for the confirmation: leaving the page earlier could cancel the registration request.
+    await expect(page.getByText(messages.register.success)).toBeVisible();
     await login(page, { name: 'New Homeowner', email: 'new.homeowner@example.com', password: 'Quiet-River-Stone-81' });
     await page.goto('/diagnose');
     await expect(page.getByText(M.noAppliances)).toBeVisible();
