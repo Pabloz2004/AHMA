@@ -13,5 +13,8 @@
   "TC-05-R1": "Test corrected: exact label lookup for the Appliance field (see TC-06-S1).",
   "TC-05-R3": "Test corrected: exact label lookup for the Appliance field (see TC-06-S1).",
   "API-08-07": "The CSRF check called new URL() on the Origin header, which throws for \"null\" and gave 500; a header that is not a URL is now refused with 403.",
-  "API-08-08": "Unreadable JSON was answered with the server-error message; it now has its own message (app.unreadableRequest)."
+  "API-08-08": "Unreadable JSON was answered with the server-error message; it now has its own message (app.unreadableRequest).",
+  "TC-A11Y-KEYBOARD": "Failed once on a busy machine: every protected screen was mounted twice on navigation (drawn, then replaced by the session check), so the focused Skip Photo button was lost. Protected now draws a screen only after the session check for that navigation (session.tsx).",
+  "TC-NAV-01": "Written to prove the double-mount defect: on the old session.tsx it saw 2 mounts and 1 unmount of the screen; it passes after the fix.",
+  "TC-05-R4": "Failed once in five repeated runs: the test left the page right after Submit, which could cancel the registration request. The test now waits for the confirmation before logging in."
 }
