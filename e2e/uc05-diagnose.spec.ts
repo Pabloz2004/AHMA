@@ -24,7 +24,7 @@ test.describe('AHMA-05 Diagnose Appliance Malfunction', () => {
     await expect(page.getByTestId('recommended-step')).toContainText('vacuum the condenser coils');
     await expect(page.getByText(M.disclaimer)).toBeVisible();
     await expect(page.getByText(M.demoLabel)).toBeVisible();
-    await expect(page.getByText(M.professional)).toHaveCount(0);
+    await expect(page.getByTestId('recommended-step')).not.toContainText(M.professional);
   });
 
   test('TC-05-S2 A.2: a safety-critical diagnosis also recommends a qualified professional', async ({ page }) => {

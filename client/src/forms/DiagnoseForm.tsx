@@ -134,7 +134,7 @@ class DiagnoseFormComponent extends Form<object, State> {
         {r.applianceName && <p className="lead">{r.applianceName}</p>}
         {r.safetyCritical && (
           <Alert kind="warning">
-            <strong>{MSG.diagnose.safetyCritical}:</strong> {MSG.diagnose.professional}
+            <strong>{MSG.diagnose.safetyCritical}:</strong> {MSG.diagnose.safetyBox}
           </Alert>
         )}
         <h2>{MSG.diagnose.probableCause}</h2>

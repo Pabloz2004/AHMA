@@ -1,0 +1,15 @@
+{
+  "API-03-01": "Logging out left a signed empty session cookie because clearCookie was called with the signed option; the option was removed so the cookie is deleted.",
+  "API-08-03": "Test corrected: an unsigned or forged cookie is refused with 401 before any database call, so the test now forces the database errors through login and registration.",
+  "AI-16": "Test corrected: the Anthropic Python SDK 2.16.0 sends the key in the Authorization header, not in x-api-key.",
+  "TC-04-S1": "Test corrected: the Diagnose Appliance link is looked up inside the main content, because the navigation bar has a link with the same name.",
+  "TC-05-R2": "Test corrected: exact label lookup for the Appliance field (see TC-06-S1). The AI service also printed a BrokenPipeError when the API stopped waiting after 10 seconds; it now ignores the closed connection.",
+  "TC-06-S1": "Test corrected: the label 'Appliance' also matched the name of the form, so the field is looked up by its exact label.",
+  "TC-06-S3": "Test corrected: exact label lookup for the Appliance field (see TC-06-S1).",
+  "TC-06-R1": "Test corrected: exact label lookup for the Appliance field (see TC-06-S1).",
+  "TC-06-R2": "Test corrected: exact label lookup for the Appliance field (see TC-06-S1).",
+  "TC-05-S1": "Test corrected: exact label lookup for the Appliance field (see TC-06-S1).",
+  "TC-05-S2": "Test corrected: exact label lookup for the Appliance field (see TC-06-S1).",
+  "TC-05-R1": "Test corrected: exact label lookup for the Appliance field (see TC-06-S1).",
+  "TC-05-R3": "Test corrected: exact label lookup for the Appliance field (see TC-06-S1)."
+}

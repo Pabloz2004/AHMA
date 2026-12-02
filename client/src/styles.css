@@ -690,6 +690,10 @@ textarea[aria-invalid='true'] {
     border: 0;
     padding: 0.25rem 0.8rem;
   }
+  .task-table caption {
+    display: block;
+    padding: 0.75rem 0.8rem 0.25rem;
+  }
   .task-table td::before {
     content: attr(data-label) ': ';
     font-weight: 600;

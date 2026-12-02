@@ -145,6 +145,7 @@
     "probableCause": "Probable cause",
     "recommendedStep": "Recommended next step",
     "safetyCritical": "Safety warning",
+    "safetyBox": "This problem is safety-critical. Read the recommended next step before you do anything else.",
     "professional": "This problem can be dangerous. Please contact a qualified professional before you try any repair.",
     "disclaimer": "This diagnosis is general information produced by an AI service. It is not a substitute for a qualified technician. Turn off power, gas and water before you inspect an appliance, and stop if you are unsure.",
     "demoLabel": "Demo answer: no live AI service is configured.",

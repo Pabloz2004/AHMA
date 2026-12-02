@@ -1,5 +1,7 @@
 // npm run test:ai — the Python AI service tests (stub table, HTTP endpoint, live mode with a mocked provider).
-import { requireVenv, run, venvPython } from './lib.mjs';
+import path from 'node:path';
+import { requireVenv, root, run, venvPython } from './lib.mjs';
 
 requireVenv();
-process.exit(await run(venvPython(), ['-I', '-m', 'unittest', 'discover', '-s', 'ai-service/tests', '-v'], { shell: false }));
+const output = path.join(root, '.test-output', 'ai.json');
+process.exit(await run(venvPython(), ['-I', path.join('ai-service', 'tests', 'run_tests.py'), output], { shell: false }));

@@ -258,7 +258,8 @@ class AddApplianceFormComponent extends Form<object, State> {
         {s.cameraMessage && <Alert kind="info">{s.cameraMessage}</Alert>}
         <div className="photo-row">
           {s.photo ? (
-            <img src={s.photoPreview} alt={MSG.appliance.photoPreview} className="photo-preview" />
+            <img src={s.photoPreview} alt={MSG.appliance.photoPreview} className="photo-preview"
+              onError={(e) => (e.currentTarget.style.display = 'none')} />
           ) : (
             <p className="hint">{MSG.appliance.noPhoto}</p>
           )}

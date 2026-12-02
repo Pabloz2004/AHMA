@@ -25,6 +25,7 @@
     "screenshots": "node scripts/test-e2e.mjs --screenshots"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.63.0"
   }
 }

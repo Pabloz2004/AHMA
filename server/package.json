@@ -8,8 +8,8 @@
     "dev": "tsx watch src/main.ts",
     "db:reset": "tsx db/reset.ts",
     "typecheck": "tsc --noEmit",
-    "test:unit": "vitest run --config vitest.unit.config.ts",
-    "test:api": "vitest run --config vitest.api.config.ts"
+    "test:unit": "vitest run --config vitest.unit.config.ts --reporter=default --reporter=json --outputFile.json=../.test-output/unit.json",
+    "test:api": "vitest run --config vitest.api.config.ts --reporter=default --reporter=json --outputFile.json=../.test-output/api.json"
   },
   "dependencies": {
     "cookie-parser": "^1.4.7",
