@@ -18,35 +18,41 @@ export function useSession(): SessionContextValue {
   return useContext(SessionContext);
 }
 
-/** Shows its children only after the server has confirmed the session for this screen. */
+/**
+ * Shows its children only after the server has confirmed the session for this location.
+ * The confirmed location key is remembered, so a new screen is never drawn before its own
+ * check: each navigation mounts the screen exactly once (also when the Back button brings it back).
+ */
 export function Protected({ children }: { children: ReactNode }) {
   const { setSession } = useSession();
   const location = useLocation();
-  const [state, setState] = useState<'checking' | 'ok' | 'down'>('checking');
+  const [confirmedKey, setConfirmedKey] = useState<string | null>(null);
+  const [downKey, setDownKey] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
-    setState('checking');
+    const key = location.key;
+    setDownKey(null);
     appController
       .getSessionOwner()
       .then((info) => {
         if (cancelled) return;
         if (info) {
           setSession(info);
-          setState('ok');
+          setConfirmedKey(key);
         }
         // Without a session the 401 listener (App) has already sent the homeowner to Login.
       })
       .catch((error) => {
-        if (!cancelled && error instanceof ServerUnreachableError) setState('down');
+        if (!cancelled && error instanceof ServerUnreachableError) setDownKey(key);
       });
     return () => {
       cancelled = true;
     };
   }, [location.key, attempt, setSession]);
 
-  if (state === 'down') return <ServerNotice onRetry={() => setAttempt((n) => n + 1)} />;
-  if (state === 'checking') return <p className="loading" aria-live="polite">{MSG.app.loading}</p>;
+  if (downKey === location.key) return <ServerNotice onRetry={() => setAttempt((n) => n + 1)} />;
+  if (confirmedKey !== location.key) return <p className="loading" aria-live="polite">{MSG.app.loading}</p>;
   return <>{children}</>;
 }
