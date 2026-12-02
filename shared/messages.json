@@ -5,6 +5,7 @@
     "serverUnreachable": "The AHMA server cannot be reached right now.",
     "retry": "Retry",
     "serverError": "Something went wrong on our side. Please try again.",
+    "unreadableRequest": "The request could not be read.",
     "notFound": "The requested item was not found.",
     "csrfFailed": "Your request could not be verified. Please reload the page and try again.",
     "rateLimited": "Too many attempts. Please wait a few minutes and try again.",

@@ -52,7 +52,7 @@ export function createApp(overrides: Partial<AppConfig> = {}): express.Express {
       return;
     }
     if ((error as { type?: string }).type === 'entity.parse.failed') {
-      res.status(400).json({ ok: false, code: 'INVALID_INPUT', message: MSG.app.serverError, fieldErrors: {} });
+      res.status(400).json({ ok: false, code: 'INVALID_INPUT', message: MSG.app.unreadableRequest, fieldErrors: {} });
       return;
     }
     if (!config.isTest) console.error('[error]', (error as Error)?.message ?? error);

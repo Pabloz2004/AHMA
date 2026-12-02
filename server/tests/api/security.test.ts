@@ -76,3 +76,36 @@ describe('API security', () => {
     }
   });
 });
+
+describe('API robustness', () => {
+  it('API-08-07 an Origin header that is not a URL ("null") is refused with 403, not 500', async () => {
+    const browser = await loggedIn(buildApp());
+    const res = await browser.post('/api/tasks').set('Origin', 'null').send({});
+    expect(res.status).toBe(403);
+    expect(res.body.code).toBe('CSRF_FAILED');
+    const garbage = await browser.post('/api/tasks').set('Origin', 'not a url').send({});
+    expect(garbage.status).toBe(403);
+  });
+
+  it('API-08-08 a malformed JSON body gets 400 with its own message', async () => {
+    const browser = await loggedIn(buildApp());
+    const res = await browser.post('/api/tasks').set('Content-Type', 'application/json').send('{"description": ');
+    expect(res.status).toBe(400);
+    expect(res.body).toMatchObject({ code: 'INVALID_INPUT', message: MSG.app.unreadableRequest });
+  });
+
+  it('API-08-09 ids that are not UUIDs are answered as not found (404), never 500', async () => {
+    const browser = await loggedIn(buildApp());
+    const today = '2026-01-01';
+    const task = await browser.post('/api/tasks').send({ applianceId: 'abc', description: 'x', frequencyDays: 30, firstDueDate: '2999-01-01', priority: 'High' });
+    expect(task.status).toBe(404);
+    expect(task.body.code).toBe('NOT_FOUND');
+    const diagnosis = await browser.post('/api/diagnoses').send({ applianceId: 'abc', symptom: 'Weak airflow' });
+    expect(diagnosis.status).toBe(404);
+    const service = await browser.post('/api/services').field('taskId', 'abc').field('completionDate', today).field('performedBy', 'Self');
+    expect(service.status).toBe(404);
+    const repair = await browser.post('/api/services').field('applianceId', 'abc').field('completionDate', today).field('performedBy', 'Self');
+    expect(repair.status).toBe(404);
+    for (const res of [task, diagnosis, service, repair]) expect(res.body.code).toBe('NOT_FOUND');
+  });
+});

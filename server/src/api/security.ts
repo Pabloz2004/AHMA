@@ -39,7 +39,7 @@ export function requireCsrfToken(req: Request, res: Response, next: NextFunction
   if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return next();
   const origin = req.get('origin');
   const host = req.get('host');
-  const originOk = !origin || (host !== undefined && new URL(origin).host === host);
+  const originOk = !origin || (host !== undefined && originHost(origin) === host);
   const cookie = req.cookies?.[CSRF_COOKIE];
   const header = req.get(CSRF_HEADER);
   const tokenOk =
@@ -47,6 +47,15 @@ export function requireCsrfToken(req: Request, res: Response, next: NextFunction
     timingSafeEqual(Buffer.from(cookie), Buffer.from(header));
   if (originOk && tokenOk) return next();
   res.status(403).json({ ok: false, code: 'CSRF_FAILED', message: MSG.app.csrfFailed, fieldErrors: {} });
+}
+
+/** The host of an Origin header, or null when it is not a URL (for example "null"). */
+function originHost(origin: string): string | null {
+  try {
+    return new URL(origin).host || null;
+  } catch {
+    return null;
+  }
 }
 
 export function limiter(windowMinutes: number, max: number) {
