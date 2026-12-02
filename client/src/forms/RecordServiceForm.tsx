@@ -30,7 +30,7 @@ interface State extends FormState {
 
 const emptyService = { completionDate: '', performedBy: 'Self', providerName: '', cost: '', notes: '', attachment: null };
 
-class RecordServiceFormComponent extends Form<object, State> {
+export class RecordServiceForm extends Form<object, State> {
   state: State = {
     ...initialFormState,
     ...emptyService,
@@ -263,4 +263,5 @@ class RecordServiceFormComponent extends Form<object, State> {
   }
 }
 
-export const RecordServiceForm = withRouter<object>(RecordServiceFormComponent);
+/** The form with the router props it needs (used by the routes in App.tsx). */
+export const RoutedRecordServiceForm = withRouter<object>(RecordServiceForm);

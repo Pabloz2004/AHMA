@@ -41,7 +41,7 @@ const blank = {
   confirmation: '',
 };
 
-class AuthFormComponent extends Form<Props, State> {
+export class AuthForm extends Form<Props, State> {
   static contextType = SessionContext;
   declare context: SessionContextValue;
 
@@ -294,4 +294,5 @@ class AuthFormComponent extends Form<Props, State> {
   }
 }
 
-export const AuthForm = withRouter<Props>(AuthFormComponent);
+/** The form with the router props it needs (used by the routes in App.tsx). */
+export const RoutedAuthForm = withRouter<Props>(AuthForm);

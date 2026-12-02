@@ -32,7 +32,7 @@ interface State extends FormState {
 
 const emptyDetails = { name: '', type: '', brand: '', model: '', dateAcquired: '', warrantyMonths: '0' };
 
-class AddApplianceFormComponent extends Form<object, State> {
+export class AddApplianceForm extends Form<object, State> {
   state: State = {
     ...initialFormState,
     ...emptyDetails,
@@ -309,4 +309,5 @@ class AddApplianceFormComponent extends Form<object, State> {
   }
 }
 
-export const AddApplianceForm = withRouter<object>(AddApplianceFormComponent);
+/** The form with the router props it needs (used by the routes in App.tsx). */
+export const RoutedAddApplianceForm = withRouter<object>(AddApplianceForm);

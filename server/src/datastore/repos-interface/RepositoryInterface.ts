@@ -166,7 +166,7 @@ export class RepositoryInterface {
 
   /** Saves the task and returns its new taskId. */
   async saveTask(userId: string, details: NewTask): Promise<string> {
-    if (!(await this.isApplianceOwner(userId, details.applianceId))) throw new Error('Appliance not found.');
+    void userId; // The owner check is a rule of CreateScheduleCommand (it calls isApplianceOwner first).
     return this.db.insertTask(details);
   }
 

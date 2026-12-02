@@ -21,7 +21,7 @@ interface State extends FormState {
   priority: string;
 }
 
-class ScheduleFormComponent extends Form<object, State> {
+export class ScheduleForm extends Form<object, State> {
   state: State = {
     ...initialFormState,
     appliances: null,
@@ -187,4 +187,5 @@ class ScheduleFormComponent extends Form<object, State> {
   }
 }
 
-export const ScheduleForm = withRouter<object>(ScheduleFormComponent);
+/** The form with the router props it needs (used by the routes in App.tsx). */
+export const RoutedScheduleForm = withRouter<object>(ScheduleForm);

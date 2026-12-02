@@ -82,4 +82,19 @@ test.describe('AHMA-01 Register Personal Account', () => {
     await expect(page.locator('#termsAccepted-error')).toHaveText(M.termsRequired);
     await expect(page).toHaveURL(/\/register$/);
   });
+
+  test('TC-01-R3 an unsubmitted form expires after 30 minutes of inactivity: it is cleared and Login is shown', async ({ page }) => {
+    await page.clock.install();
+    await openRegistration(page);
+    await page.getByLabel('Full name').fill('Slow Typist');
+    await page.clock.runFor(29 * 60_000);
+    await page.getByLabel('Email address').fill('slow.typist@example.com'); // typing restarts the 30 minutes
+    await page.clock.runFor(29 * 60_000);
+    await expect(page).toHaveURL(/\/register$/);
+    await page.clock.runFor(2 * 60_000);
+    await expect(page).toHaveURL(/\/login$/);
+    await expect(page.getByText(M.expired)).toBeVisible();
+    await page.getByRole('link', { name: 'Create Account' }).click();
+    await expect(page.getByLabel('Full name')).toHaveValue('');
+  });
 });

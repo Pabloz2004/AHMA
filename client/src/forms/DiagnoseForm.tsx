@@ -22,7 +22,7 @@ export function applianceLabel(a: ApplianceSummary): string {
   return identification ? `${a.name} (${identification})` : a.name;
 }
 
-class DiagnoseFormComponent extends Form<object, State> {
+export class DiagnoseForm extends Form<object, State> {
   state: State = { ...initialFormState, appliances: null, applianceId: '', symptom: '', result: null };
 
   componentDidMount(): void {
@@ -153,4 +153,5 @@ class DiagnoseFormComponent extends Form<object, State> {
   }
 }
 
-export const DiagnoseForm = withRouter<object>(DiagnoseFormComponent);
+/** The form with the router props it needs (used by the routes in App.tsx). */
+export const RoutedDiagnoseForm = withRouter<object>(DiagnoseForm);

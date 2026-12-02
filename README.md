@@ -365,7 +365,8 @@ Everything added or changed compared with the Design Document, and why:
    that calls DBController, as in Figure C.3. The type `RepositoryOperations` lists its public operations so that the
    unit tests can supply a fake.
 8. **Forms as React class components.** The five forms extend the abstract `Form` class; React's `render()` calls
-   `display()`. The Dashboard, the Maintenance Schedule list and the password-recovery notice are small screens
+   `display()`. Each form class keeps its design name and is wrapped once by `withRouter` (exported as
+   `RoutedAuthForm`, `RoutedAddApplianceForm` and so on) so that it can navigate between screens. The Dashboard, the Maintenance Schedule list and the password-recovery notice are small screens
    without business logic, not extra classes of the design. Forms do not validate business rules; the server does,
    and the forms show its messages next to the fields.
 9. **Record Repair (AHMA-07 A.2).** A service record of a repair has no task (taskId is empty) and does not change any
