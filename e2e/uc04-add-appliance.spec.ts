@@ -14,8 +14,8 @@ async function openAddAppliance(page: import('@playwright/test').Page) {
 async function fillDetails(page: import('@playwright/test').Page, name: string) {
   await page.getByLabel('Name', { exact: true }).fill(name);
   await page.getByLabel(/^Type/).fill('Dishwasher');
-  await page.getByLabel(/^Brand/).fill('Bosch');
-  await page.getByLabel(/^Model/).fill('SHPM88Z75N');
+  await page.getByLabel(/^Brand/).fill('Example Appliance Co.');
+  await page.getByLabel(/^Model/).fill('EX-DW450');
   await page.getByLabel(/^Date acquired/).fill('2024-03-15');
   await page.getByLabel('Warranty (months)').fill('24');
 }
@@ -41,7 +41,7 @@ test.describe('AHMA-04 Add Appliance', () => {
     await expect(main.getByRole('link', { name: M.backToDashboard })).toBeVisible();
     await main.getByRole('link', { name: M.diagnose }).click();
     await expect(page.getByLabel('Appliance', { exact: true })).toHaveValue(/.+/);
-    await expect(page.getByLabel('Appliance', { exact: true }).locator('option:checked')).toHaveText('Kitchen dishwasher (Bosch SHPM88Z75N)');
+    await expect(page.getByLabel('Appliance', { exact: true }).locator('option:checked')).toHaveText('Kitchen dishwasher (Example Appliance Co. EX-DW450)');
   });
 
   test('TC-04-S2 uploads a photo file instead of using the camera', async ({ page }) => {

@@ -7,6 +7,8 @@ import messages from '../shared/messages.json';
 const out = path.join(__dirname, '..', 'docs', 'screenshots');
 
 async function shot(page: import('@playwright/test').Page, name: string) {
+  // No focus ring in the pictures for the User's Guide.
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.waitForTimeout(150);
   await page.screenshot({ path: path.join(out, 'desktop', `${name}.png`), fullPage: true, animations: 'disabled' });
@@ -89,8 +91,8 @@ test('SCREENSHOTS add appliance and diagnosis screens', async ({ page }) => {
   await page.getByRole('button', { name: messages.appliance.usePhoto }).click();
   await page.getByLabel('Name', { exact: true }).fill('Kitchen dishwasher');
   await page.getByLabel(/^Type/).fill('Dishwasher');
-  await page.getByLabel(/^Brand/).fill('Bosch');
-  await page.getByLabel(/^Model/).fill('SHPM88Z75N');
+  await page.getByLabel(/^Brand/).fill('Example Appliance Co.');
+  await page.getByLabel(/^Model/).fill('EX-DW450');
   await page.getByLabel(/^Date acquired/).fill('2024-03-15');
   await page.getByLabel('Warranty (months)').fill('24');
   await shot(page, '17-appliance-details');

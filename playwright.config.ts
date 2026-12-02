@@ -8,10 +8,17 @@ const python = path.join('ai-service', '.venv', isWindows ? 'Scripts' : 'bin', i
 const AI_PORT = 8101;
 const API_PORT = 3100;
 
-const fakeMedia = ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'];
+// The fake camera plays a rating-plate video written by e2e/global-setup.ts.
+const fakeCameraFile = path.join(__dirname, '.test-output', 'fake-camera.y4m');
+const fakeMedia = [
+  '--use-fake-device-for-media-stream',
+  '--use-fake-ui-for-media-stream',
+  `--use-file-for-fake-video-capture=${fakeCameraFile}`,
+];
 
 export default defineConfig({
   testDir: 'e2e',
+  globalSetup: './e2e/global-setup.ts',
   fullyParallel: false,
   workers: 1,
   retries: 0,
