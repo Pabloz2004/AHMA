@@ -1,0 +1,30 @@
+{
+  "name": "ahma",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI Home Maintenance Assistant (AHMA)",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "db:reset": "node scripts/db-reset.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build --workspace client",
+    "start": "node scripts/start.mjs",
+    "typecheck": "npm run typecheck --workspace server && npm run typecheck --workspace client",
+    "test": "node scripts/test-all.mjs",
+    "test:unit": "npm run test:unit --workspace server",
+    "test:api": "npm run test:api --workspace server",
+    "test:ai": "node scripts/test-ai.mjs",
+    "test:e2e": "node scripts/test-e2e.mjs",
+    "screenshots": "node scripts/test-e2e.mjs --screenshots"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}
