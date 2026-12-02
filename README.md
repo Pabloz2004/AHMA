@@ -43,6 +43,9 @@ editing or deleting of appliances, tasks or service records.
 Install these first. The versions in the table are the ones this repository was built and tested with; newer
 patch and minor versions should work.
 
+**Where it was tested:** the build and all the automated tests ran on Ubuntu 24.04 (Linux) with Chromium. The macOS
+and Windows steps below were written for those systems but were not run on them.
+
 | Software | Tested version | Notes |
 | --- | --- | --- |
 | Node.js | 22.23.4 (npm 10.9.9) | Node.js 22 or later is required. |
@@ -65,8 +68,9 @@ Linux, and PowerShell or Command Prompt on Windows.
 
 ### Step 1. Install the prerequisites
 
-- **macOS** (with [Homebrew](https://brew.sh)): `brew install node@22 python@3.13 postgresql@16 git`, then
-  `brew services start postgresql@16`.
+- **macOS** (with [Homebrew](https://brew.sh)): `brew install node python postgresql@16 git`, then
+  `brew services start postgresql@16`. Check that `node --version` shows 22 or later. Homebrew does not put
+  `postgresql@16` on the PATH: if `psql` is not found, run it as `"$(brew --prefix postgresql@16)/bin/psql"`.
 - **Windows**: install Node.js 22 LTS from <https://nodejs.org>, Python 3.13 from <https://www.python.org>
   (select "Add python.exe to PATH"), PostgreSQL 16 from <https://www.postgresql.org/download/windows/> (remember the
   password you give the `postgres` user; add `C:\Program Files\PostgreSQL\16\bin` to PATH to use `psql`), and Git
@@ -89,6 +93,8 @@ npm run setup
 
 This installs the Node.js packages, creates the Python environment `ai-service/.venv` with its packages, and
 creates `.env` from `.env.example` (with a random secret for signing the session cookie) when `.env` is missing.
+To create the Python environment, `npm run setup` looks for Python 3.10 or later as `python3`, then `python` on macOS
+and Linux, and as `py -3`, then `python`, then `python3` on Windows. If none of them is found, it stops and says so.
 
 ### Step 4. Create the database user and the two databases
 
@@ -209,7 +215,8 @@ homeowner's name, email or any other personal data. Live mode was tested only ag
 
 The end-to-end tests need Playwright's Chromium. On your own computer install it once with
 `npx playwright install chromium` (on Linux, `npx playwright install --with-deps chromium`). The camera step is
-tested with Chromium's fake camera; the file upload path is tested too. The tests start their own servers on ports
+tested with Chromium's fake camera, which plays a rating-plate video that `e2e/global-setup.ts` draws before the
+tests (a plain label without any brand); the file upload path is tested too. The tests start their own servers on ports
 3100 and 8101 and stop them at the end.
 
 ## 8. Architecture
@@ -370,7 +377,7 @@ Everything added or changed compared with the Design Document, and why:
    without business logic, not extra classes of the design. Forms do not validate business rules; the server does,
    and the forms show its messages next to the fields.
 9. **Record Repair (AHMA-07 A.2).** A service record of a repair has no task (taskId is empty) and does not change any
-   task, as the prompt specifies.
+   task, as use case AHMA-07 A.2 specifies.
 10. **Two-factor authentication.** Only the choice is stored at registration; an account with two-factor selected logs
     in with email and password, because two-factor verification (AHMA-15) is not part of this version.
 11. **Password recovery.** The offer in AHMA-01 E.1 links to a short notice that it is not available in this version.

@@ -11,5 +11,7 @@
   "TC-05-S1": "Test corrected: exact label lookup for the Appliance field (see TC-06-S1).",
   "TC-05-S2": "Test corrected: exact label lookup for the Appliance field (see TC-06-S1).",
   "TC-05-R1": "Test corrected: exact label lookup for the Appliance field (see TC-06-S1).",
-  "TC-05-R3": "Test corrected: exact label lookup for the Appliance field (see TC-06-S1)."
+  "TC-05-R3": "Test corrected: exact label lookup for the Appliance field (see TC-06-S1).",
+  "API-08-07": "The CSRF check called new URL() on the Origin header, which throws for \"null\" and gave 500; a header that is not a URL is now refused with 403.",
+  "API-08-08": "Unreadable JSON was answered with the server-error message; it now has its own message (app.unreadableRequest)."
 }
