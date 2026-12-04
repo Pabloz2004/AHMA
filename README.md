@@ -390,5 +390,3 @@ Everything added or changed compared with the Design Document, and why:
 15. **Extra screens and checks for the requirements.** An accessibility test (axe-core, WCAG 2.1 AA) and a keyboard-only
     test were added, and a "server cannot be reached" notice with a Retry link.
 
-This code was generated with **Claude Code** (Anthropic's AI coding tool) using the model **Claude Opus 5.5**
-(`claude-opus-5-5`), from the team's design documents and requirements.
